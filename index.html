@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soacha Conecta - Informe Técnico Avance #3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00B140; /* Verde UTEL */
+            --primary-dark: #008f33;
+            --secondary: #1e293b; /* Slate 800 */
+            --accent: #dcfd8b;
+            --bg: #f1f5f9;
+            --white: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --alert: #ef4444;
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 280px;
+            background-color: var(--secondary);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h2 {
+            font-family: 'Poppins';
+            font-size: 20px;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .sidebar-nav { flex-grow: 1; padding: 20px 0; }
+
+        .nav-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: rgba(255,255,255,0.05);
+            color: var(--accent);
+            border-left: 4px solid var(--primary);
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            margin-left: 280px;
+            flex-grow: 1;
+            padding: 40px;
+            max-width: calc(100% - 280px);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .header-title h1 { font-family: 'Poppins'; font-size: 22px; color: var(--secondary); }
+        .header-title p { font-size: 13px; color: var(--text-muted); }
+
+        /* --- SECTIONS --- */
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- CARDS & GRIDS --- */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-bottom: 25px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 25px; }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            height: 100%;
+        }
+
+        .card h3 { font-family: 'Poppins'; margin-bottom: 15px; font-size: 18px; color: var(--secondary); display: flex; align-items: center; gap: 10px; }
+        .card h3 i { color: var(--primary); }
+
+        .info-block { margin-bottom: 20px; border-left: 4px solid var(--accent); padding-left: 15px; }
+        .info-block h4 { font-size: 15px; color: var(--primary-dark); margin-bottom: 5px; }
+        .info-block p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+        /* --- STYLES FOR TABLES & LISTS --- */
+        .tech-list { list-style: none; }
+        .tech-list li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px; font-size: 14px; }
+        .tech-list i { color: var(--primary); margin-top: 4px; }
+
+        .metric-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .bg-alert { background: #fee2e2; color: var(--alert); }
+        .bg-success { background: #dcfce7; color: var(--primary-dark); }
+
+        .table-viability { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+        .table-viability th { text-align: left; padding: 12px; background: var(--secondary); color: var(--white); border-radius: 4px 4px 0 0; }
+        .table-viability td { padding: 12px; border-bottom: 1px solid #f1f5f9; }
+
+        /* Footer */
+        .app-footer { margin-top: 40px; padding: 20px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 13px; color: var(--text-muted); }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN LATERAL -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>UTEL</h2>
+            <p style="font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--accent);">DOCTORADO EN EDUCACIÓN</p>
+        </div>
+        <div class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="showSection('resumen', this, event)">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Resumen Ejecutivo</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('propuesta', this, event)">
+                <i class="fa-solid fa-microchip"></i>
+                <span>3.1 La Propuesta TIC</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('impacto', this, event)">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>3.2 Impacto Pedagógico</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('inversion', this, event)">
+                <i class="fa-solid fa-users-viewfinder"></i>
+                <span>3.3 Inclusión Social</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('fundamentos', this, event)">
+                <i class="fa-solid fa-book"></i>
+                <span>3.4 Viabilidad y Soporte</span>
+            </a>
+            <a href="#" class="nav-item" onclick="showSection('metas', this, event)">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>4. Conclusiones y Metas</span>
+            </a>
+        </div>
+        <div style="padding: 20px; font-size: 11px; opacity: 0.6;">
+            Avance #3 • Ciclo 2026<br>
+            Soacha, Cundinamarca
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+        
+        <header>
+            <div class="header-title">
+                <h1>Soacha Conecta: Sentido y Territorio</h1>
+                <p>Integración de las TIC en la solución del caso - Avance #3</p>
+            </div>
+            <div style="text-align: right;">
+                <span style="font-weight: 700; color: var(--primary-dark);">K. Salcedo | M. Sánchez</span>
+                <p style="font-size: 12px; color: var(--text-muted);">Mat. 200593829 | 200593830</p>
+            </div>
+        </header>
+
+        <!-- SECCIÓN: RESUMEN EJECUTIVO -->
+        <section id="resumen" class="section active">
+            <div class="grid-2">
+                <div class="card">
+                    <h3><i class="fa-solid fa-clipboard-check"></i> Diagnóstico Situacional</h3>
+                    <p style="font-size: 14px; margin-bottom: 20px;">Se observa un uso meramente <strong>instrumental</strong> de las TIC en Soacha. Refuerza una lógica transmisiva desconectada del entorno real de los estudiantes.</p>
+                    <div class="info-block">
+                        <h4>Realidad Actual</h4>
+                        <p>Limitación a herramientas ofimáticas como guías en Word, PDF y presentaciones estáticas que no responden a la vulnerabilidad local.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-eye"></i> Observación Directa</h3>
+                    <p style="font-size: 14px;">La propuesta surge de identificar condiciones de vulnerabilidad económica, dinámicas migratorias y traumas comunitarios que requieren una respuesta pedagógica diferenciada mediada por tecnología.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: 3.1 DESCRIPCIÓN DE LA SOLUCIÓN -->
+        <section id="propuesta" class="section">
+            <h2 style="margin-bottom: 25px; font-family: 'Poppins';">Ejes de la Propuesta Tecnopedagógica</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <i class="fa-solid fa-bell" style="font-size: 32px; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3>Alerta Temprana</h3>
+                    <p style="font-size: 13px; color: var(--text-muted);">Analítica en Google Classroom para identificar riesgos de deserción escolar o estancamiento metodológico docente.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-comments" style="font-size: 32px; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3>Interacción</h3>
+                    <p style="font-size: 13px; color: var(--text-muted);">Uso de foros y blogs para el diseño de soluciones colectivas a problemas como violencia de género o higiene menstrual.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-gamepad" style="font-size: 32px; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3>Gamificación</h3>
+                    <p style="font-size: 13px; color: var(--text-muted);">Misiones auténticas vinculadas al entorno local siguiendo el sustento teórico de Kapp (2012).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: 3.2 PROBLEMÁTICAS -->
+        <section id="impacto" class="section">
+            <div class="card">
+                <h3><i class="fa-solid fa-puzzle-piece"></i> Resolución de Problemas</h3>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div>
+                        <span class="metric-badge bg-alert">BAJA INTERACCIÓN</span>
+                        <p style="font-size: 14px; margin-bottom: 15px;">Transformación del aula: de un canal de entrega pasiva a un espacio de co-creación y autoría estudiantil.</p>
+                        
+                        <span class="metric-badge bg-alert">SEGUIMIENTO</span>
+                        <p style="font-size: 14px; margin-bottom: 15px;">Acompañamiento personalizado tras eventos traumáticos comunitarios mediante la analítica de datos constante.</p>
+                    </div>
+                    <div>
+                        <span class="metric-badge bg-alert">DESMOTIVACIÓN</span>
+                        <p style="font-size: 14px;">Superación de actividades desconectadas de la realidad mediante la conexión directa con el territorio del estudiante.</p>
+                        <div class="info-block" style="margin-top: 20px;">
+                            <h4>Mediación Crítica</h4>
+                            <p>Las TIC actúan como puentes entre los sujetos y su contexto social inmediato.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: 3.3 ENTORNO SOCIAL -->
+        <section id="inversion" class="section">
+            <div class="grid-2">
+                <div class="card">
+                    <h3><i class="fa-solid fa-handshake-angle"></i> Estrategias de Inclusión</h3>
+                    <ul class="tech-list">
+                        <li><i class="fa-solid fa-mobile-screen"></i> <div><strong>Móvil-First:</strong> Optimización de recursos para smartphones, el dispositivo con mayor penetración en la zona.</div></li>
+                        <li><i class="fa-solid fa-wifi-slash"></i> <div><strong>Contenido Offline:</strong> Generación de materiales descargables para mitigar la baja conectividad en ciertos sectores.</div></li>
+                        <li><i class="fa-solid fa-brain"></i> <div><strong>Alfabetización Crítica:</strong> Capacitación centrada en la creación y no solo en el manejo técnico de software.</div></li>
+                    </ul>
+                </div>
+                <div class="card" style="background: var(--secondary); color: white;">
+                    <h3 style="color: var(--accent);"><i class="fa-solid fa-shield-heart"></i> Dimensión del Cuidado</h3>
+                    <p style="font-size: 14px; color: #cbd5e1;">Alianza estratégica entre el sistema de alertas digitales y los departamentos de psicología escolar para atender signos de estrés postraumático en la comunidad.</p>
+                    <div style="margin-top: 25px; border-left: 2px solid var(--accent); padding-left: 15px;">
+                        <p style="font-size: 13px;">"La tecnología no solo educa, sino que cuida y sana el entorno."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: 3.4 VIABILIDAD -->
+        <section id="fundamentos" class="section">
+            <div class="card">
+                <h3><i class="fa-solid fa-file-contract"></i> Confiabilidad y Viabilidad</h3>
+                <p style="font-size: 14px; margin-bottom: 20px;">Sustento en infraestructura existente y la validación de programas de impacto nacional.</p>
+                <div class="info-block">
+                    <h4>Samsung Solve for Tomorrow</h4>
+                    <p>45 equipos activos validan que los estudiantes de Soacha buscan sentido pedagógico en el uso de los equipos tecnológicos.</p>
+                </div>
+                <table class="table-viability">
+                    <thead>
+                        <tr><th>Referencia Académica</th><th>Aporte a la Solución</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>UNESCO (2021)</td><td>Analítica de aprendizaje para promover la equidad.</td></tr>
+                        <tr><td>Kapp (2012)</td><td>Gamificación para el compromiso cognitivo profundo.</td></tr>
+                        <tr><td>Alvarado (2014)</td><td>Retroalimentación para la construcción de conocimiento.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: 4. METAS -->
+        <section id="metas" class="section">
+            <div class="grid-2">
+                <div class="card" style="text-align: center;">
+                    <span style="font-size: 50px; font-weight: 800; color: var(--primary);">80%</span>
+                    <p style="font-size: 14px; font-weight: 700;">Docentes aplicando retos comunitarios</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span style="font-size: 50px; font-weight: 800; color: var(--primary);">40%</span>
+                    <p style="font-size: 14px; font-weight: 700;">Aumento en la interacción colaborativa</p>
+                </div>
+            </div>
+            <div class="card">
+                <h3><i class="fa-solid fa-forward"></i> Proyección y Sostenibilidad</h3>
+                <div class="grid-2">
+                    <div class="info-block">
+                        <h4>Integración IoT</h4>
+                        <p>Uso de sensores para monitoreo de insumos en el proyecto de higiene "Vida Limpia".</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>Redes Institucionales</h4>
+                        <p>Creación de redes de aprendizaje lideradas por pares estudiantiles destacados.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            "La tecnología ya está en Soacha. Ahora, debemos darle sentido, propósito y dirección ética."
+        </footer>
+
+    </main>
+
+    <script>
+        function showSection(id, element, event) {
+            if (event) event.preventDefault();
+            const targetSection = document.getElementById(id);
+            if (!targetSection) return;
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            targetSection.classList.add('active');
+            if (element) element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
